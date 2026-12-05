@@ -182,7 +182,15 @@ Para crear una versión optimizada para producción:
 npm run build
 ```
 
-Los archivos se generarán en la carpeta `dist/` y podrás desplegarlos en cualquier servicio de hosting estático.
+Los archivos compilados quedan en `dist/`. Para servir la app con la portada dinámica de Frutero Club, usa Node.js 20 o superior y ejecuta:
+
+```bash
+npm start
+```
+
+El servidor escucha en el puerto 4173 de forma predeterminada y acepta la variable `PORT`. La ruta `/frutero-banner` consulta el perfil público de @fruteroclub en X y permite cachear la URL de la portada durante cinco minutos. `npm run dev` y `npm run preview` también incluyen esta ruta.
+
+Si despliegas solo `dist/` en un hosting estático, la cabecera usa el fondo de respaldo. Ese fondo también aparece cuando X no devuelve la portada.
 
 ## Licencia
 

@@ -11,7 +11,7 @@
     <header class="top-header">
         <div class="header-content">
             <div class="header-logo">
-                <h1>NEAR Staking</h1>
+                <p class="wordmark"><span class="brand-mark" aria-hidden="true">F</span> NEAR Staking</p>
             </div>
             <div class="header-wallet">
                 <div id="header-disconnected" class="wallet-status">
@@ -21,7 +21,7 @@
                     <div class="wallet-info">
                         <span class="wallet-label">Conectado:</span>
                         <strong id="header-account-id"></strong>
-                        <button id="disconnect-btn" class="btn-icon" title="Desconectar">
+                        <button id="disconnect-btn" class="btn-icon" title="Desconectar" aria-label="Desconectar wallet">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                                 <polyline points="16 17 21 12 16 7"></polyline>
@@ -35,15 +35,17 @@
     </header>
 
     <div class="container">
-        <div class="banner-container">
-            <img src="https://pbs.twimg.com/profile_banners/1626699336301129728/1706581872/1500x500" alt="Frutero Banner" class="banner-image">
-        </div>
-
-        <div class="hero-section">
-            <h2 class="hero-title">Stake en frutero.pool.near</h2>
-        </div>
-
         <main>
+            <section class="hero-section" aria-labelledby="pool-heading">
+                <div class="hero-copy">
+                    <p class="network"><span aria-hidden="true"></span> NEAR <span id="network-name">mainnet</span></p>
+                    <h1 id="pool-heading" class="hero-title">Frutero</h1>
+                    <p class="pool-address">frutero.pool.near</p>
+                </div>
+                <div class="banner-container" aria-hidden="true">
+                    <img alt="" class="banner-image" hidden>
+                </div>
+            </section>
             <!-- Balance y estado -->
             <div id="account-info" class="card" style="display: none;">
                 <h2>Información de Cuenta</h2>
@@ -55,7 +57,7 @@
                 </div>
 
                 <div class="section-header">
-                    <h3 class="section-title">📈 Staking en frutero.pool.near</h3>
+                    <h3 class="section-title">Staking en frutero.pool.near</h3>
                     <button id="reset-rewards-btn" class="btn-reset" title="Resetear el cálculo de recompensas usando el balance actual como base">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="23 4 23 10 17 10"></polyline>
@@ -68,14 +70,12 @@
                     <div class="staking-breakdown">
                         <div class="staking-item capital-item">
                             <div class="staking-label">
-                                <span class="label-icon">💰</span>
                                 <span class="label-text">Capital en Staking</span>
                             </div>
                             <span id="staked-balance" class="staking-value capital-value">0 NEAR</span>
                         </div>
                         <div class="staking-item rewards-item">
                             <div class="staking-label">
-                                <span class="label-icon">✨</span>
                                 <span class="label-text">Recompensas Acumuladas</span>
                             </div>
                             <span id="rewards" class="staking-value rewards-value">0 NEAR</span>
@@ -83,7 +83,6 @@
                     </div>
                     <div class="staking-total">
                         <div class="total-label">
-                            <span class="label-icon">🎯</span>
                             <span class="label-text">Total en el Pool</span>
                         </div>
                         <span id="total-balance" class="total-value">0 NEAR</span>
@@ -95,9 +94,9 @@
             <div id="staking-form" class="card" style="display: none;">
                 <h2>Hacer Staking</h2>
                 <div class="form-group">
-                    <label for="stake-amount">Cantidad (NEAR):</label>
-                    <input type="number" id="stake-amount" min="1" step="0.1" placeholder="Ej: 10">
-                    <p class="help-text">Mínimo 1 NEAR para hacer staking</p>
+                    <label for="stake-amount">Cantidad (NEAR)</label>
+                    <input type="number" id="stake-amount" aria-describedby="stake-help" min="1" step="0.1" placeholder="Ej: 10">
+                    <p id="stake-help" class="help-text">Mínimo 1 NEAR para hacer staking</p>
                 </div>
                 <button id="stake-btn" class="btn btn-primary">Depositar y Hacer Staking</button>
             </div>
@@ -106,20 +105,22 @@
             <div id="unstaking-form" class="card" style="display: none;">
                 <h2>Retirar Staking</h2>
                 <div class="form-group">
-                    <label for="unstake-amount">Cantidad (NEAR):</label>
-                    <input type="number" id="unstake-amount" min="0.1" step="0.1" placeholder="Ej: 5">
-                    <p class="help-text">Retirar fondos en staking (disponibles después de 2-3 epochs)</p>
+                    <label for="unstake-amount">Cantidad (NEAR)</label>
+                    <input type="number" id="unstake-amount" aria-describedby="unstake-help" min="0.1" step="0.1" placeholder="Ej: 5">
+                    <p id="unstake-help" class="help-text">Retirar fondos en staking (disponibles después de 2-3 epochs)</p>
                 </div>
-                <button id="unstake-btn" class="btn btn-warning">Unstake</button>
-                <button id="withdraw-btn" class="btn btn-success">Retirar Fondos Disponibles</button>
+                <div class="form-actions">
+                    <button id="unstake-btn" class="btn btn-warning">Unstake</button>
+                    <button id="withdraw-btn" class="btn btn-success">Retirar Fondos Disponibles</button>
+                </div>
             </div>
 
             <!-- Mensajes -->
-            <div id="message" class="message" style="display: none;"></div>
+            <div id="message" role="status" class="message" style="display: none;"></div>
 
             <!-- Estadísticas del Pool -->
             <div class="card stats-card">
-                <h2>📊 Estadísticas del Pool</h2>
+                <h2>Estadísticas del Pool</h2>
                 <div class="stats-grid">
                     <div class="stat-item">
                         <span class="stat-label">Total Delegado:</span>
@@ -131,7 +132,7 @@
                     </div>
                 </div>
 
-                <h3 style="margin-top: 30px; margin-bottom: 15px; color: #16213e;">Top 10 Delegadores</h3>
+                <h3 class="delegators-title">Top 10 Delegadores</h3>
                 <div id="delegators-list" class="delegators-list">
                     <p class="loading-text">Cargando delegadores...</p>
                 </div>
@@ -139,13 +140,13 @@
 
             <!-- Información del pool -->
             <div class="card info-card">
-                <h2 id="pool-info-title">📊 Sobre frutero.pool.near</h2>
+                <h2 id="pool-info-title">Sobre frutero.pool.near</h2>
                 <div class="info-content">
                     <p class="info-description">Pool de validación NEAR profesional. Al hacer staking, tus tokens ayudan a asegurar la red y obtienes recompensas automáticamente.</p>
 
                     <div class="info-benefits">
                         <div class="benefit-item">
-                            <span class="benefit-icon">💰</span>
+                            <span class="benefit-icon" aria-hidden="true"></span>
                             <div class="benefit-text">
                                 <strong>Recompensas Automáticas</strong>
                                 <p>Las recompensas se componen automáticamente cada epoch</p>
@@ -153,7 +154,7 @@
                         </div>
 
                         <div class="benefit-item">
-                            <span class="benefit-icon">⏱️</span>
+                            <span class="benefit-icon" aria-hidden="true"></span>
                             <div class="benefit-text">
                                 <strong>Periodo de Unstaking</strong>
                                 <p>El unstaking toma 2-3 epochs (aproximadamente 52-78 horas)</p>
@@ -161,7 +162,7 @@
                         </div>
 
                         <div class="benefit-item">
-                            <span class="benefit-icon">🔐</span>
+                            <span class="benefit-icon" aria-hidden="true"></span>
                             <div class="benefit-text">
                                 <strong>Retiro Manual</strong>
                                 <p>Después del unstaking, retira tus fondos manualmente cuando estén disponibles</p>
@@ -173,11 +174,11 @@
         </main>
 
         <footer>
-            <p>NEAR Staking App - Red: <span id="network-name">mainnet</span></p>
             <p class="footer-credit">Desarrollado por <strong>Erik Valle</strong></p>
         </footer>
     </div>
 
+    <script type="module" src="banner.js"></script>
     <script type="module" src="main.js"></script>
 </body>
 </html>

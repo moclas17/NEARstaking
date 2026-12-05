@@ -1,8 +1,10 @@
 import { defineConfig } from 'vite';
+import { fruteroBanner } from './banner-server.mjs';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 
 export default defineConfig({
   plugins: [
+    fruteroBanner(),
     nodePolyfills({
       include: ['buffer', 'process', 'util', 'stream', 'events'],
       globals: {
