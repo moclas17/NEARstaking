@@ -13,8 +13,11 @@ async function resolveBanner() {
     }
 }
 
-export async function serveBanner(request, response, next) {
-    if (request.url !== bannerPath || request.method !== 'GET') return next();
+export async function sendBanner(request, response) {
+    if (request.method !== 'GET') {
+        response.writeHead(405, { Allow: 'GET' }).end();
+        return;
+    }
 
     let bannerUrl;
     try {
@@ -30,6 +33,12 @@ export async function serveBanner(request, response, next) {
     }
 
     response.end();
+}
+
+export function serveBanner(request, response, next) {
+    if (request.url !== bannerPath) return next();
+
+    return sendBanner(request, response);
 }
 
 export function fruteroBanner() {

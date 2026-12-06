@@ -190,6 +190,8 @@ npm start
 
 El servidor escucha en el puerto 4173 de forma predeterminada y acepta la variable `PORT`. La ruta `/frutero-banner` consulta el perfil público de @fruteroclub en X y permite cachear la URL de la portada durante cinco minutos. `npm run dev` y `npm run preview` también incluyen esta ruta.
 
+En Vercel, despliega desde la raíz del repositorio con el preset de Vite. La configuración redirige `/frutero-banner` a una Vercel Function sin ejecutar `npm start`.
+
 Si despliegas solo `dist/` en un hosting estático, la cabecera usa el fondo de respaldo. Ese fondo también aparece cuando X no devuelve la portada.
 
 ## Licencia

@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/frutero-banner", "destination": "/api/frutero-banner" }
+  ]
+}
